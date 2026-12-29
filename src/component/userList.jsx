@@ -156,7 +156,14 @@ function UsersList({ searchKey, socket, onlineUser }) {
   return getData().map((obj) => {
     let user = obj;
     if (obj.members) {
-      user = obj.members.find((mem) => mem.id !== currentUser.id);
+      user = obj.members.find(
+        (mem) => String(mem.id) !== String(currentUser.id),
+      );
+    }
+
+    if (!user) {
+      console.warn("Invalid chat member:", obj);
+      return null;
     }
 
     return (
